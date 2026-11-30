@@ -390,6 +390,32 @@ async function handleAnfragen(req, env, ip) {
   return new Response("Method Not Allowed", { status: 405 });
 }
 
+/* ================= /api/office-mail (nur für das Saxofaxo Office) =================
+ * Das Office verschickt seine Mails (Angebote, Nachfassen, Auftragsbestätigungen) über
+ * den Brevo-Key der Website. Aufruf per Service-Binding, geschützt mit INTAKE_SECRET.
+ * Absender ist immer MAIL_FROM (info@saxofaxo.com). */
+async function handleOfficeMail(req, env) {
+  if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
+  const secret = req.headers.get("x-intake-secret") || "";
+  const want = env.INTAKE_SECRET || "";
+  let diff = want.length >= 16 && secret.length === want.length ? 0 : 1;
+  for (let i = 0; i < Math.min(secret.length, want.length); i++) diff |= secret.charCodeAt(i) ^ want.charCodeAt(i);
+  if (diff) return json({ error: "unauthorized" }, 401);
+  let b;
+  try { b = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  const to = str(b.to, 200), bcc = str(b.bcc, 200), replyTo = str(b.replyTo, 200) || MAIL_TO_FELIX;
+  if (!EMAIL_RE.test(to) || (bcc && !EMAIL_RE.test(bcc)) || !EMAIL_RE.test(replyTo)) return json({ error: "Adresse ungültig" }, 400);
+  const msg = {
+    to: [{ email: to, ...(b.toName ? { name: str(b.toName, 120) } : {}) }],
+    replyTo: { email: replyTo },
+    subject: str(b.subject, 200),
+    textContent: String(b.text || "").slice(0, 20000),
+  };
+  if (bcc && bcc.toLowerCase() !== to.toLowerCase()) msg.bcc = [{ email: bcc }];
+  const ok = await sendMail(env, msg, "Office-Mail");
+  return ok ? json({ ok: true }) : json({ error: "Brevo-Versand fehlgeschlagen" }, 502);
+}
+
 /* ================= Router ================= */
 export default {
   async fetch(req, env) {
@@ -404,6 +430,7 @@ export default {
     if (url.pathname === "/api/stats") return handleStats(req, env, ip);
     if (url.pathname === "/api/anfrage") return handleAnfrage(req, env, ip);
     if (url.pathname === "/api/anfragen") return handleAnfragen(req, env, ip);
+    if (url.pathname === "/api/office-mail") return handleOfficeMail(req, env);
     // Alles andere: statische Assets (inkl. 404-Seite und _headers)
     return env.ASSETS.fetch(req);
   },
