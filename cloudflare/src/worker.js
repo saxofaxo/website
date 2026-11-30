@@ -411,6 +411,8 @@ async function handleOfficeMail(req, env) {
     subject: str(b.subject, 200),
     textContent: String(b.text || "").slice(0, 20000),
   };
+  // Optional HTML-Fassung (Signatur mit Logo); Textfassung bleibt für alle Mailprogramme dabei
+  if (typeof b.html === "string" && b.html) msg.htmlContent = b.html.slice(0, 200000);
   if (bcc && bcc.toLowerCase() !== to.toLowerCase()) msg.bcc = [{ email: bcc }];
   const ok = await sendMail(env, msg, "Office-Mail");
   return ok ? json({ ok: true }) : json({ error: "Brevo-Versand fehlgeschlagen" }, 502);
