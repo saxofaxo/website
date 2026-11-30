@@ -19,7 +19,9 @@
   "vars": {
     // Erlaubte Frontend-Hostnames fuer die Turnstile-Siteverify-Pruefung
     // (Produktions-Allowlist – niemals localhost hier eintragen)
-    "TURNSTILE_HOSTNAMES": "saxofaxo.com,www.saxofaxo.com,saxofaxo.toennies-felix.workers.dev"
+    "TURNSTILE_HOSTNAMES": "saxofaxo.com,www.saxofaxo.com,saxofaxo.toennies-felix.workers.dev",
+    // Neue Anfragen zusätzlich ins Saxofaxo Office (Secret INTAKE_SECRET per CLI setzen)
+    "OFFICE_INTAKE_URL": "https://office.saxofaxo.com/api/intake"
   },
   "routes": [
     { "pattern": "saxofaxo.com", "custom_domain": true },
@@ -29,4 +31,5 @@
   // Secrets (nicht hier, sondern per CLI):
   //   npx wrangler secret put ADMIN_PASSWORD
   //   npx wrangler secret put TURNSTILE_SECRET_KEY
+  //   npx wrangler secret put INTAKE_SECRET   (gleicher Wert wie im Office)
 }

@@ -200,6 +200,24 @@ function mailTexts(lang, name, summary) {
   };
 }
 
+/* Weiterleitung an das Saxofaxo Office. Ohne OFFICE_INTAKE_URL/INTAKE_SECRET wird übersprungen. */
+async function sendToOffice(env, data) {
+  if (!env.OFFICE_INTAKE_URL || !env.INTAKE_SECRET) return false;
+  try {
+    const r = await fetch(env.OFFICE_INTAKE_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-intake-secret": env.INTAKE_SECRET },
+      signal: AbortSignal.timeout(5000),
+      body: JSON.stringify(data),
+    });
+    if (!r.ok) console.log("office: fehlgeschlagen", r.status);
+    return r.ok;
+  } catch (e) {
+    console.log("office: fehlgeschlagen –", e && e.message);
+    return false;
+  }
+}
+
 /* Kanonische Siteverify-Prüfung (nach developers.cloudflare.com/turnstile/spin):
  * success === true  UND  erwartete Action  UND  erlaubter Frontend-Hostname.
  * Action-/Hostname-Prüfung greift, sobald TURNSTILE_HOSTNAMES gesetzt ist
@@ -286,6 +304,10 @@ async function handleAnfrage(req, env, ip) {
   // 1) Backup in KV – die Anfrage ist gesichert, bevor irgendeine Mail rausgeht
   const backupKey = "anfrage-" + data.eingegangen + "-" + crypto.randomUUID().slice(0, 8);
   await env.CONTENT.put(backupKey, JSON.stringify(data), { expirationTtl: 60 * 60 * 24 * 365 });
+
+  // 1b) Ins Office (office.saxofaxo.com) übertragen – Fehler hier dürfen die Anfrage nie blockieren,
+  //     das KV-Backup und die Mail an Felix bleiben das Sicherheitsnetz.
+  await sendToOffice(env, { ...data, backup_key: backupKey });
 
   // 2) Mail an Felix
   const felixText =
