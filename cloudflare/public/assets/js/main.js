@@ -64,6 +64,12 @@ window.addEventListener("pagereveal", function (e) {
   var dict = window.SAXO_I18N || { de: {}, en: {} };
 
   function detectLang() {
+    /* ?lang=en|de (z. B. Links von den /en/-Seiten) hat Vorrang und wird gemerkt */
+    var m = /[?&]lang=(de|en)\b/.exec(location.search || "");
+    if (m) {
+      try { localStorage.setItem(STORAGE_KEY, m[1]); } catch (e) { /* private mode */ }
+      return m[1];
+    }
     try {
       var stored = localStorage.getItem(STORAGE_KEY);
       if (stored === "de" || stored === "en") return stored;
