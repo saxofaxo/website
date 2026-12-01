@@ -254,6 +254,15 @@
       </div>
 
       <div class="adm-card">
+        <h2>Öffentliche Termine</h2>
+        <p class="adm-hint">Ein Termin pro Zeile: <code>JJJJ-MM-TT | Titel | Ort | Uhrzeit | Link</code> (Ort, Uhrzeit und Link optional). Erscheinen auf der Startseite unter „Termine“, vergangene Termine werden automatisch ausgeblendet.</p>
+        <div class="adm-field">
+          <label for="termine">Termine</label>
+          <textarea id="termine" placeholder="2027-01-30 | Prunksitzung | Bürgersaal Salzbergen | 19:00 |"></textarea>
+        </div>
+      </div>
+
+      <div class="adm-card">
         <h2>Statistik · letzte 30 Tage</h2>
         <p class="adm-hint">Anonyme Zähler ohne Cookies: Besuche, Seitenaufrufe und Anfragen. Aktualisiert sich bei jedem Öffnen dieser Seite.</p>
         <div id="statsBox" class="anf-skel anf-skel--lines" aria-busy="true" aria-label="Statistik wird geladen"><span></span><span></span><span></span></div>
@@ -298,7 +307,11 @@
           lede: $("relLede").value,
           link: $("relLink").value
         },
-        refs: $("refs").value.split("\n").map(function (r) { return r.trim(); }).filter(Boolean)
+        refs: $("refs").value.split("\n").map(function (r) { return r.trim(); }).filter(Boolean),
+        termine: $("termine").value.split("\n").map(function (l) {
+          var p = l.split("|").map(function (x) { return x.trim(); });
+          return { datum: p[0] || "", titel: p[1] || "", ort: p[2] || "", zeit: p[3] || "", link: p[4] || "" };
+        }).filter(function (t) { return t.datum && t.titel; })
       };
     }
 
@@ -317,6 +330,7 @@
         $("relLink").value = d.release.link || "";
       }
       if (d.refs && d.refs.length) $("refs").value = d.refs.join("\n");
+      if (d.termine && d.termine.length) $("termine").value = d.termine.map(function (t) { return [t.datum, t.titel, t.ort, t.zeit, t.link].join(" | "); }).join("\n");
     }
 
     function post(body) {

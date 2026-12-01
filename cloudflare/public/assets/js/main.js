@@ -947,6 +947,35 @@ window.addEventListener("pagereveal", function (e) {
         }
       }
 
+      /* Öffentliche Termine */
+      if (d.termine && d.termine.length) {
+        var box = document.querySelector("[data-termine-next]");
+        if (box) {
+          var today = new Date().toISOString().slice(0, 10);
+          var next = d.termine.filter(function (t) { return t.datum && t.datum >= today; })
+            .sort(function (a, b) { return a.datum < b.datum ? -1 : 1; });
+          if (next.length) {
+            box.textContent = "";
+            next.forEach(function (t) {
+              var row = document.createElement(t.link ? "a" : "div");
+              row.className = "index-row";
+              if (t.link) { row.href = t.link; row.target = "_blank"; row.rel = "noopener"; }
+              var h = document.createElement("h3"); h.textContent = t.titel; row.appendChild(h);
+              var p = document.createElement("p");
+              var dt = t.datum.split("-").reverse().join(".");
+              p.textContent = dt + (t.zeit ? " · " + t.zeit : "") + (t.ort ? " · " + t.ort : "");
+              row.appendChild(p);
+              var go = document.createElement("span"); go.className = "go"; go.setAttribute("aria-hidden", "true"); go.innerHTML = t.link ? "&rarr;" : "";
+              row.appendChild(go);
+              box.appendChild(row);
+            });
+            box.hidden = false;
+            var empty = document.querySelector("[data-termine-empty]");
+            if (empty) empty.hidden = true;
+          }
+        }
+      }
+
       /* Referenz-Laufband */
       if (d.refs && d.refs.length) {
         document.querySelectorAll(".marquee-track ul").forEach(function (ul) {

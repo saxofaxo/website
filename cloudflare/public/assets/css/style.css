@@ -2352,3 +2352,7 @@ body:has(#savebar[style*="flex"]) .toasts { bottom: calc(5.8rem + env(safe-area-
 }
 .funnel .choice input[type]:focus { background: transparent; border: 0; box-shadow: none; }
 .funnel .choice input[type]:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+/* Termine */
+#termine .dates-past-title { margin: 2.5rem 0 0.75rem; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+#termine [data-termine-empty] { margin: 0 0 1rem; }

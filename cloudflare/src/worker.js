@@ -63,6 +63,7 @@ function sanitizeContent(body) {
   const banner = b.banner || {};
   const release = b.release || {};
   const refs = Array.isArray(b.refs) ? b.refs : [];
+  const termine = Array.isArray(b.termine) ? b.termine : [];
   return {
     banner: {
       on: banner.on === true,
@@ -77,6 +78,13 @@ function sanitizeContent(body) {
       link: urlStr(release.link),
     },
     refs: refs.slice(0, 40).map((r) => str(r, 60)).filter(Boolean),
+    termine: termine.slice(0, 40).map((t) => ({
+      datum: /^\d{4}-\d{2}-\d{2}$/.test(String(t && t.datum)) ? String(t.datum) : "",
+      zeit: str(t && t.zeit, 20),
+      titel: str(t && t.titel, 90),
+      ort: str(t && t.ort, 90),
+      link: urlStr(t && t.link),
+    })).filter((t) => t.datum && t.titel),
     updated: new Date().toISOString(),
   };
 }
