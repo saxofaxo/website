@@ -4,7 +4,7 @@ Stand: 01.12.2026 · Ergänzt [ROADMAP.md](ROADMAP.md) und [SEO-STRATEGIE.md](SE
 Vorlagen (Englisch) zum Kopieren: [INTERNATIONAL-VORLAGEN.md](INTERNATIONAL-VORLAGEN.md).
 
 **Ausgangslage (belegt):** Auftritte u. a. in Italien, Spanien, Österreich,
-Schweiz und Ägypten · Referenzen VELUX, Biontech, Mercedes-Benz, Coppenrath,
+Schweiz und Ägypten · Referenzen VELUX, Biontech, Porsche, Mercedes-Benz, Gothaer, Coppenrath,
 PONY Kampen, NOHO Hamburg · 4,9/5 aus 36 Bewertungen · Releases mit SGRO
 („High On Your Love“, „Emotion“ feat. Saxofaxo) · Deep-House-/Ibiza-Format
 im Programm · englische Texte für die Website-Oberfläche vorhanden.

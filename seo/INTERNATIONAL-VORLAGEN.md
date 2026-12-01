@@ -48,7 +48,7 @@ Deutsch, mit „Sie“. Betreff: *Live-Sax & DJ für Ihre Hochzeiten am [Gardase
 > Dear [Name],
 >
 > I'm Felix Tönnies (Saxofaxo), a saxophonist from Germany working for
-> brands like VELUX, Mercedes-Benz, Biontech and Coppenrath.
+> brands like VELUX, Porsche, Mercedes-Benz, Biontech and Coppenrath.
 >
 > For incentive groups I offer:
 > – **Deep House Reception:** live sax over Ibiza-style house, ideal for welcome drinks and sundowners
