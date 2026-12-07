@@ -283,6 +283,7 @@ window.SAXO_I18N = {
     "footer.legal.imprint": "Impressum",
     "footer.legal.privacy": "Datenschutz",
     "footer.tagline": "Live-Saxophon für Events",
+    "footer.partner": "Live-Musik für Trauerfeiern:",
 
     "media.page.title": "Videos, Hörproben & Fotos",
     "media.page.lede": "Show-Reels, Live-Mitschnitte und Solo-Aufnahmen: So klingt Ihr Event.",
@@ -680,6 +681,7 @@ window.SAXO_I18N = {
     "footer.legal.imprint": "Legal notice",
     "footer.legal.privacy": "Privacy policy",
     "footer.tagline": "Live saxophone for events",
+    "footer.partner": "Live music for funerals:",
 
     "media.page.title": "Videos, audio samples & photos",
     "media.page.lede": "Show reels, live recordings and solo performances: this is what your event will sound like.",
