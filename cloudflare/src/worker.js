@@ -422,6 +422,11 @@ async function handleOfficeMail(req, env) {
   // Optional HTML-Fassung (Signatur mit Logo); Textfassung bleibt für alle Mailprogramme dabei
   if (typeof b.html === "string" && b.html) msg.htmlContent = b.html.slice(0, 200000);
   if (bcc && bcc.toLowerCase() !== to.toLowerCase()) msg.bcc = [{ email: bcc }];
+  // PDF-Anhänge (Angebot/Rechnung): [{ name, content (base64) }]
+  if (Array.isArray(b.anhaenge) && b.anhaenge.length) {
+    msg.attachment = b.anhaenge.slice(0, 3).map((a) => ({ name: str(a?.name, 120), content: String(a?.content || "") }));
+    if (msg.attachment.some((a) => !/\.pdf$/i.test(a.name) || !a.content || a.content.length > 5000000)) return json({ error: "Anhang ungültig" }, 400);
+  }
   const ok = await sendMail(env, msg, "Office-Mail");
   return ok ? json({ ok: true }) : json({ error: "Brevo-Versand fehlgeschlagen" }, 502);
 }
